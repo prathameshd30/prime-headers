@@ -58,10 +58,11 @@ bool delete_##NAME(NAME* obj, bool (*delete_element)(TYPE)){\
         return false;\
     }\
     delete_SLL_##NODE_NAME(&obj->top,delete_element);\
+    free(obj);\
     return true;\
 }\
 void print_##NAME(NAME* obj, void (*print_element)(TYPE)){\
-    if(obj->top == NULL){\
+    if(obj == NULL || obj->top == NULL){\
         return;\
     }\
     NODE_NAME* temp = obj->top;\

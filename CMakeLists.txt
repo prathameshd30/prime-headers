@@ -17,3 +17,6 @@ enable_testing()
 include(CTest)
 
 add_subdirectory(tests/data_structures/vector)
+add_subdirectory(tests/data_structures/stack)
+add_subdirectory(tests/data_structures/queue)
+add_subdirectory(tests/data_structures/linked_list)

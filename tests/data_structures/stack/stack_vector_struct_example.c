@@ -36,4 +36,5 @@ int main(void){
     if(!pop_cardStack(cs,delete_card)){
         printf("Empty stack, cannot remove\n");
     }
+    delete_cardStack(cs, delete_card);
 }

@@ -13,8 +13,8 @@ typedef struct Card Card;
 
 Card* new_Card(char* name, uint64_t name_len, char suit, char val){
     Card* card = malloc(sizeof(Card));
-    card->name = calloc(name_len,sizeof(char));
-    strncpy(card->name,name,name_len);
+    card->name = malloc((name_len+1)*sizeof(char)); // forgot null terminator
+    strncpy(card->name,name,name_len+1);
     card->suit = suit;
     card->val = val;
     return card;
@@ -29,6 +29,9 @@ bool delete_Card(Card* card){
 DEFINE_STACK_SLL(cardStack, cardNode, Card*)
 
 void print_card(Card* card){
+    if(card == NULL){
+        return;
+    }
     printf("%c\t%c\t%s\n",card->suit,card->val,card->name);
 }
 
@@ -42,4 +45,5 @@ int main(void){
     pop_cardStack(cs,delete_Card);
     putchar('\n');
     print_cardStack(cs,print_card);
+    delete_cardStack(cs, delete_Card);
 }

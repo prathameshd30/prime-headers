@@ -1,13 +1,8 @@
 #include <stdio.h>
 
-//For manual valgrind testing
-// #include "../../../include/data_structures/vector/vector.h"
-// #include "../../../include/algorithms/sort/bubble_sort.h"
-// #include "../../../util/testing_macro.h"
-
-#include "vector.h"
-#include "bubble_sort.h"
-#include "testing_macro.h"
+#include "../../../include/data_structures/vector/vector.h"
+#include "../../../include/algorithms/sort/bubble_sort.h"
+#include "../../../util/testing_macro.h"
 
 #define ARRAY_SIZE 10 // Is not a const global variable due to it being used for vanilla array size
 

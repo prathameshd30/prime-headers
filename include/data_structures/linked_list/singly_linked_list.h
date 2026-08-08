@@ -5,7 +5,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/*Should there be insertAtIndex? No, use indexing to traverse through list and use insert_after using the pointer, as insert at index would use some integer size, and I don't like to choose*/
+/*Should there be insertAtIndex? No, use indexing to traverse through list and use insert_after using the pointer, 
+as insert at index would use some integer size, and I don't like to choose*/
 
 #define DEFINE_SINGLY_LINKED_LIST_NODE(NAME, TYPE)                                                    \
     typedef struct NAME NAME;                                                                         \
@@ -200,7 +201,7 @@
             }                                                                                         \
             head = head->next;                                                                        \
         }                                                                                             \
-        \ return NULL;                                                                                \
+        return NULL;                                                                                  \
     }                                                                                                 \
     bool is_empty_SLL_##NAME(NAME *head)                                                              \
     {                                                                                                 \
@@ -212,7 +213,7 @@
         {                                                                                             \
             return false;                                                                             \
         }                                                                                             \
-        while (!remove_head_SLL_##NAME(head, delete_val))                                             \
+        while (remove_head_SLL_##NAME(head, delete_val))                                             \
             ;                                                                                         \
         if (*head == NULL)                                                                            \
         {                                                                                             \

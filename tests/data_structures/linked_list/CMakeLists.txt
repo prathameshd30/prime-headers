@@ -1,0 +1,2 @@
+add_executable(singly_linked_list_example singly_linked_list_example.c)
+add_test(singly_linked_list_example singly_linked_list_example)

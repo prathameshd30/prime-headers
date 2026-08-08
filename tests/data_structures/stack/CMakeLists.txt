@@ -1,0 +1,11 @@
+add_executable(stack_SLL_primitive_example stack_SLL_primitive_example.c)
+add_test(stack_SLL_primitive_example stack_SLL_primitive_example)
+
+add_executable(stack_SLL_struct_example stack_SLL_struct_example.c)
+add_test(stack_SLL_struct_example stack_SLL_struct_example)
+
+add_executable(stack_vector_primitive_example stack_vector_primitive_example.c)
+add_test(stack_vector_primitive_example stack_vector_primitive_example)
+
+add_executable(stack_vector_struct_example stack_vector_struct_example.c)
+add_test(stack_vector_struct_example stack_vector_struct_example)

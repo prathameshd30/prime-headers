@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "../../../include/data_structures/stack/stack_vector.h"
+#include "../../../util/testing_macro.h"
 
 DEFINE_STACK_VECTOR(charStack,charVec,char)
 
@@ -27,5 +28,6 @@ int main(void){
         printf("Invalid string\n");
         return 0;
     }
+    delete_charStack(cs, NULL);
     printf("Valid string\n");
 }

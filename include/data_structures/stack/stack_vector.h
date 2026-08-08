@@ -84,9 +84,7 @@ bool delete_##NAME(NAME* obj, bool (*delete_element)(TYPE)){\
     if(!obj || !obj->vec){\
         return false;\
     }\
-    if(delete_element){\
-        delete_##VEC_NAME(obj->vec,delete_element);\
-    }\
+    delete_##VEC_NAME(&(obj->vec),delete_element);\
     free(obj);\
     return true;\
 }\

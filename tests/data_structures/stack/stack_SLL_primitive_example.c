@@ -14,5 +14,6 @@ int main(void){
     pop_intStack(is,NULL);
     pop_intStack(is,NULL);
     print_intStack(is,print_int);
+    delete_intStack(is, NULL);
     return 0;
 }

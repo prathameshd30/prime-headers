@@ -147,11 +147,17 @@ bool remove_from_end_##NAME(NAME* const obj, TYPE* const val, bool (*delete_type
     else if(delete_type){\
         delete_type(obj->data[obj->size-1]);\
     }\
-    TYPE* temp = realloc(obj->data, (obj->size-1)*sizeof(TYPE));\
-    if(!temp){\
-        return false;\
+    if(obj->size-1==0){\
+        free(obj->data);\
+        obj->data = NULL;\
     }\
-    obj->data = temp;\
+    else{\
+        TYPE* temp = realloc(obj->data, (obj->size-1)*sizeof(TYPE));\
+        if(!temp){\
+            return false;\
+        }\
+        obj->data = temp;\
+    }\
     --(obj->size);\
     return true;\
 }\
