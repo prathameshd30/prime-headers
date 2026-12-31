@@ -1,11 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-//For manual valgrind testing
-// #include "../../../include/data_structures/vector/vector.h"
-
 #include "vector.h"
-#include <string.h>
 
 //Type for struct
 struct Card{
@@ -47,7 +43,7 @@ bool delete_Card(Card* card){
     return true;
 }
 
-DEFINE_VECTOR(CardVector, Card*)
+DEFINE_VECTOR(CardVector, Card*, delete_Card)
 
 int main(void){
     CardVector* cv = new_CardVector(0);
@@ -61,6 +57,6 @@ int main(void){
     }
     // More tests needed
     print_CardVector(cv,print_Card);
-    delete_CardVector(&cv,delete_Card);
+    delete_CardVector(&cv);
     return 0;
 }

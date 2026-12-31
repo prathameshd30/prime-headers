@@ -2,7 +2,7 @@
 #include "../../../include/data_structures/stack/stack_vector.h"
 #include "../../../util/testing_macro.h"
 
-DEFINE_STACK_VECTOR(charStack,charVec,char)
+DEFINE_STACK_VECTOR(charStack,charVec,char,NULL);
 
 void print_char(char c){
     printf("%c ",c);
@@ -18,7 +18,7 @@ int main(void){
             push_charStack(cs,'(');
         }
         else if(s[i]==')'){
-            if(!pop_charStack(cs,NULL)){
+            if(!pop_charStack(cs)){
                 printf("Invalid string\n");
                 return 0;
             }
@@ -28,6 +28,6 @@ int main(void){
         printf("Invalid string\n");
         return 0;
     }
-    delete_charStack(cs, NULL);
+    delete_charStack(cs);
     printf("Valid string\n");
 }

@@ -6,13 +6,14 @@
 #include <stdlib.h>
 #include "../vector/vector.h"
 
-#define DEFINE_STACK_VECTOR(NAME, VEC_NAME,TYPE)\
-DEFINE_VECTOR(VEC_NAME,TYPE)\
+#define DEFINE_STACK_VECTOR(NAME, VEC_NAME,TYPE, DELETE_TYPE)\
+DEFINE_VECTOR(VEC_NAME,TYPE, DELETE_TYPE)\
 typedef struct NAME NAME;\
 struct NAME{\
     VEC_NAME* vec;\
     uint64_t top;\
     bool isEmpty;\
+    bool (*delete_element)(TYPE);\
 };\
 NAME* new_##NAME(void){\
     NAME* new_obj = malloc(sizeof(NAME));\
@@ -26,6 +27,7 @@ NAME* new_##NAME(void){\
     }\
     new_obj->top = 0;\
     new_obj->isEmpty = true;\
+    new_obj->delete_element = DELETE_TYPE;\
     return new_obj;\
 }\
 bool isEmpty_##NAME(NAME* obj){\
@@ -62,14 +64,14 @@ bool top_##NAME(NAME* obj, TYPE* return_param){\
     *return_param = obj->vec->data[obj->top];\
     return true;\
 }\
-bool pop_##NAME(NAME* obj, bool (*delete_element)(TYPE)){\
+bool pop_##NAME(NAME* obj){\
     if(!obj || !obj->vec){\
         return false;\
     }\
     if(isEmpty_##NAME(obj)){\
         return false;\
     }\
-    if(!remove_from_end_##VEC_NAME(obj->vec,NULL, delete_element)){\
+    if(!remove_from_end_##VEC_NAME(obj->vec,NULL)){\
         return false;\
     }\
     if(obj->top == 0){\
@@ -80,11 +82,11 @@ bool pop_##NAME(NAME* obj, bool (*delete_element)(TYPE)){\
     }\
     return true;\
 }\
-bool delete_##NAME(NAME* obj, bool (*delete_element)(TYPE)){\
+bool delete_##NAME(NAME* obj){\
     if(!obj || !obj->vec){\
         return false;\
     }\
-    delete_##VEC_NAME(&(obj->vec),delete_element);\
+    delete_##VEC_NAME(&(obj->vec));\
     free(obj);\
     return true;\
 }\

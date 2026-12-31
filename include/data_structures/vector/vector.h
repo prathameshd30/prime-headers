@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define DEFINE_VECTOR(NAME, TYPE)\
+#define DEFINE_VECTOR(NAME, TYPE, DELETE_TYPE)\
 typedef struct NAME NAME;\
 struct NAME{\
     TYPE* data;\
@@ -14,12 +14,12 @@ struct NAME{\
     bool (*delete_element)(TYPE);\
     bool (*comparator_equals)(TYPE, TYPE);\
 };\
-NAME* new_##NAME(uint64_t size, bool (*delete_element)(TYPE)){ /*Size is set only after allocation of vector->data memory, need someone to clarify if this is advised*/ \
+NAME* new_##NAME(uint64_t size){ /*Size is set only after allocation of vector->data memory, need someone to clarify if this is advised*/ \
     NAME* new_obj = malloc(sizeof(NAME));\
     if(!new_obj){\
         return NULL;\
     }\
-    new_obj->delete_element = delete_element;\
+    new_obj->delete_element = DELETE_TYPE;\
     if(size == 0){\
         new_obj->data = NULL;\
         new_obj->size = 0;\
@@ -33,11 +33,11 @@ NAME* new_##NAME(uint64_t size, bool (*delete_element)(TYPE)){ /*Size is set onl
     new_obj->size = size;\
     return new_obj;\
 }\
-NAME* construct_from_arr_##NAME(TYPE* const arr, uint64_t size, bool (*delete_element)(TYPE)){\
+NAME* construct_from_arr_##NAME(TYPE* const arr, uint64_t size){\
     if(!arr){\
         return NULL;\
     }\
-    NAME* new_obj = new_##NAME(size, delete_element);\
+    NAME* new_obj = new_##NAME(size);\
     if(!new_obj){\
         return NULL;\
     }\

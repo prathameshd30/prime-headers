@@ -6,7 +6,7 @@
 
 #define ARRAY_SIZE 10 // Is not a const global variable due to it being used for vanilla array size
 
-DEFINE_VECTOR(intVec,int)
+DEFINE_VECTOR(intVec,int, NULL)
 DEFINE_BUBBLE_SORT_ARR(intArr,int)
 
 /* To print the vector, we must pass in a function (pointer) which
@@ -31,7 +31,7 @@ int main(void){
     test(iv!=NULL,"Vector could not be created."); //Written !=NULL for readability
     test(is_empty_intVec(iv),"Zero sized vector is not empty.");
     test(iv->data == NULL, "Empty vector data not NULLed.");
-    delete_intVec(&iv,NULL);
+    delete_intVec(&iv);
     test(iv==NULL, "Deleted integer vector still points to memory.");
 
     // Testing of +ve sized constructor
@@ -39,7 +39,7 @@ int main(void){
     iv = new_intVec(size);
     test(iv->size == size, "Vector size incorrectly set.");
     test(iv->data != NULL, "Integer vector data is NULLed.");
-    delete_intVec(&iv, NULL);
+    delete_intVec(&iv);
     test(iv==NULL,"Deleted integer vector still points to memory")
 
     /*Negative size parameter not possible due to use of uint64, transfers
@@ -54,7 +54,7 @@ int main(void){
     test(iv->size == sizeof(arr)/sizeof(arr[0]), "Size of vector object incorrectly set.");
     print_intVec(iv,print_int);
     putchar('\n');
-    delete_intVec(&iv, NULL);
+    delete_intVec(&iv);
     test(iv==NULL, "Deleted integer vector still points to memory.");
     
     // Test construction from array when NULL ptr
@@ -114,6 +114,6 @@ int main(void){
     }
     
     // More tests required!
-    delete_intVec(&iv,NULL);
+    delete_intVec(&iv);
     return 0;
 }
