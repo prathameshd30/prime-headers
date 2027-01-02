@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../../../include/data_structures/stack/stack_vector.h"
+#include "data_structures/stack/stack_vector.h"
 
 struct Card{
     char suit;

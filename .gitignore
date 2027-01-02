@@ -10,6 +10,7 @@ list.txt
 
 #CMake
 build/
+build-debug/
 CMakeLists.txt.user
 CMakeCache.txt
 CMakeFiles/

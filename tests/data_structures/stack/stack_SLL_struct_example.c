@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "../../../include/data_structures/stack/stack_SLL.h"
+#include "data_structures/stack/stack_SLL.h"
 
 struct Card{
     char* name;

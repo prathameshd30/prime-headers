@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "vector.h"
+#include "data_structures/vector/vector.h"
 
 //Type for struct
 struct Card{

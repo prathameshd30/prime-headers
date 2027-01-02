@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
-#include "../vector/vector.h"
+#include "data_structures/vector/vector.h"
 
 #define DEFINE_STACK_VECTOR(NAME, VEC_NAME,TYPE, DELETE_TYPE)\
 DEFINE_VECTOR(VEC_NAME,TYPE, DELETE_TYPE)\

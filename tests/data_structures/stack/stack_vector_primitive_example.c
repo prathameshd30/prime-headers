@@ -1,6 +1,6 @@
 #include <stdio.h>
-#include "../../../include/data_structures/stack/stack_vector.h"
-#include "../../../util/testing_macro.h"
+#include "data_structures/stack/stack_vector.h"
+#include "testing_macro.h"
 
 DEFINE_STACK_VECTOR(charStack,charVec,char,NULL);
 

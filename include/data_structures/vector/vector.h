@@ -12,7 +12,6 @@ struct NAME{\
     TYPE* data;\
     uint64_t size;\
     bool (*delete_element)(TYPE);\
-    bool (*comparator_equals)(TYPE, TYPE);\
 };\
 NAME* new_##NAME(uint64_t size){ /*Size is set only after allocation of vector->data memory, need someone to clarify if this is advised*/ \
     NAME* new_obj = malloc(sizeof(NAME));\
@@ -59,7 +58,7 @@ bool is_empty_##NAME(const NAME* const obj){\
     return false;\
 }\
 bool at_##NAME(const NAME* const obj, uint64_t index, TYPE* const val){\
-    if(!obj || !val){\
+    if(!obj || !val || !obj->size || !obj->data){\
         return false;\
     }\
     if(index > obj->size - 1){\
@@ -69,7 +68,7 @@ bool at_##NAME(const NAME* const obj, uint64_t index, TYPE* const val){\
     return true;\
 }\
 bool set_at_##NAME(const NAME* const obj, uint64_t index, TYPE val){\
-    if(!obj){\
+    if(!obj || !obj->data){\
         return false;\
     }\
     if(obj->size == 0){\
@@ -120,7 +119,7 @@ bool add_at_beginning_##NAME(NAME* const obj, TYPE val){\
     return true;\
 }\
 bool remove_from_beginning_##NAME(NAME* const obj, TYPE* const val){\
-    if(!obj || !obj->data || obj->size == 0){\
+    if(!obj || !obj->data || !obj->size){\
         return false;\
     }\
     if(val){\
@@ -132,8 +131,16 @@ bool remove_from_beginning_##NAME(NAME* const obj, TYPE* const val){\
     for(uint64_t i = 1; i<obj->size; ++i){\
         obj->data[i-1] = obj->data[i];\
     }\
-    TYPE* temp = realloc(obj->data, (obj->size-1) * sizeof(TYPE));\
-    if(!temp){\
+    TYPE* temp;\
+    if(obj->size == 1){\
+        free(obj->data);\
+        obj->data = NULL;\
+        temp = NULL;\
+    }\
+    else{\
+        temp = realloc(obj->data, (obj->size-1) * sizeof(TYPE));\
+    }\
+    if(!temp && obj->data){\
         return false;\
     }\
     obj->data = temp;\
@@ -172,13 +179,15 @@ void print_##NAME(const NAME* const obj, void (*print_element)(TYPE)){\
         print_element(obj->data[i]);\
     }\
 }\
-bool linear_search_##NAME(const NAME* const obj, TYPE ref , uint64_t* const index){\
-    if(!obj || !obj->data || obj->size == 0 || !(obj->comparator_equals)){\
+bool linear_search_##NAME(const NAME* const obj, TYPE ref , uint64_t* const index, bool (*comparator_equals) (TYPE,TYPE)){\
+    if(!obj || !obj->data || obj->size == 0 || !(comparator_equals)){\
         return false;\
     }\
     for(uint64_t i = 0; i<obj->size; ++i){\
-        if(obj->comparator_equals(obj->data[i], ref)){\
-            *index = i;\
+        if(comparator_equals(obj->data[i], ref)){\
+            if(index){\
+                *index = i;\
+            }\
             return true;\
         }\
     }\
@@ -208,8 +217,8 @@ bool clear_##NAME(NAME* const obj){\
         for(uint64_t i = 0; i<obj->size; ++i){\
             obj->delete_element(obj->data[i]);\
         }\
-        free(obj->data);\
     }\
+    free(obj->data);\
     obj->data = NULL;\
     obj->size = 0;\
     return true;\
