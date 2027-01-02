@@ -1,2 +1,3 @@
 add_executable(singly_linked_list_example singly_linked_list_example.c)
+target_link_libraries(singly_linked_list_example PRIVATE prime_headers)
 add_test(singly_linked_list_example singly_linked_list_example)

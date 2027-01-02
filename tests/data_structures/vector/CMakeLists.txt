@@ -1,5 +1,7 @@
 add_executable(vector_primitive_test vector_primitive_test.c)
+target_link_libraries(vector_primitive_test PRIVATE prime_headers)
 add_test(vector_primitive_test vector_primitive_test)
 
 add_executable(vector_struct_test vector_struct_test.c)
+target_link_libraries(vector_struct_test PRIVATE prime_headers)
 add_test(vector_struct_test vector_struct_test)

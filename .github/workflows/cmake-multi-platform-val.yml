@@ -27,7 +27,7 @@ jobs:
       # 3. <Linux, Release, latest Clang compiler toolchain on the default runner image, default generator>
       matrix:
         os: [ubuntu-latest, windows-latest]
-        build_type: [Release]
+        build_type: [Debug, Release]
         c_compiler: [gcc, clang, cl]
         include:
           - os: windows-latest
@@ -79,13 +79,13 @@ jobs:
       run: ctest --build-config ${{ matrix.build_type }}
 
     - name: CTest-Memcheck-Valgrind
-      if: matrix.os == 'ubuntu-latest'
+      if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'Debug'
       run: |
-       ctest -T memcheck -C Debug --test-dir build 
+       ctest -T memcheck -C Debug --test-dir build
        ctest_output_code=$?
     
     - name: CTest Memcheck (Valgrind) Upload Results
-      if: matrix.os == 'ubuntu-latest'
+      if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'Debug'
       uses: actions/upload-artifact@v4
       with:
         name: memcheck-results-${{matrix.c_compiler}}
@@ -93,7 +93,7 @@ jobs:
         if-no-files-found: ignore
 
     - name: Check if valgrind failed 
-      if: matrix.os == 'ubuntu-latest'
+      if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'Debug'
       run: |
        pattern=".*LastTestsFailed.*.log"
        files=$(find /home/runner/work/prime-headers/prime-headers/build/Testing/Temporary/ -regex "$pattern")

@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../../../include/data_structures/stack/stack_vector.h"
+#include "data_structures/stack/stack_vector.h"
 
 struct Card{
     char suit;
@@ -16,7 +16,7 @@ bool delete_card(Card* c){
     return true;
 }
 
-DEFINE_STACK_VECTOR(cardStack, cardVec,Card*)
+DEFINE_STACK_VECTOR(cardStack, cardVec,Card*, delete_card)
 
 int main(void){
     cardStack* cs = new_cardStack();
@@ -29,12 +29,12 @@ int main(void){
     newCard->val = 'K'; //King
     push_cardStack(cs,newCard);
     print_cardStack(cs,print_card);
-    pop_cardStack(cs,delete_card);
-    pop_cardStack(cs,delete_card);
+    pop_cardStack(cs);
+    pop_cardStack(cs);
     putchar('\n');
     print_cardStack(cs,print_card);
-    if(!pop_cardStack(cs,delete_card)){
+    if(!pop_cardStack(cs)){
         printf("Empty stack, cannot remove\n");
     }
-    delete_cardStack(cs, delete_card);
+    delete_cardStack(cs);
 }

@@ -1,7 +1,7 @@
 #ifndef STACK_SLL_H
 #define STACK_SLL_H
 
-#include "../linked_list/singly_linked_list.h"
+#include "data_structures/linked_list/singly_linked_list.h"
 
 #define DEFINE_STACK_SLL(NAME, NODE_NAME,TYPE)\
 DEFINE_SINGLY_LINKED_LIST_NODE(NODE_NAME, TYPE)\

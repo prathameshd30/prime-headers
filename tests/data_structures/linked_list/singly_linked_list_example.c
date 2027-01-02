@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../../../include/data_structures/linked_list/singly_linked_list.h"
+#include "data_structures/linked_list/singly_linked_list.h"
 
 DEFINE_SINGLY_LINKED_LIST_NODE(intNode, int)
 
@@ -25,5 +25,6 @@ int main(int argc, char const *argv[])
     intNode* tempNode=NULL;
     printf("%d\n",linear_search_intNode(in,intIsEqual,1,&tempNode));
     printf("%d\n",tempNode->val);
+    delete_SLL_intNode(&in, NULL);
     return 0;
 }
